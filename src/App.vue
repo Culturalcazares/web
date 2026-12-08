@@ -5,6 +5,7 @@ import { useActivityStore } from '@/stores/activity.ts'
 import {useSponsorStore} from "@/stores/sponsor.ts";
 import { useCollaboratorStore } from '@/stores/collaborator.ts'
 import { useOrganizerStore } from '@/stores/organizer.ts'
+import { useConfigurationsStore } from '@/stores/configurations.ts'
 
 const activityStore = useActivityStore()
 activityStore.load()
@@ -17,6 +18,9 @@ collaboratorStore.load()
 
 const organizerStore = useOrganizerStore()
 organizerStore.load()
+
+const configurationsStore = useConfigurationsStore()
+configurationsStore.load()
 
 </script>
 
