@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useConfigurationsStore } from '@/stores/configurations.ts'
 
 const activeTab = ref<'crowdfunding' | 'empresas'>('crowdfunding')
+const store = useConfigurationsStore()
 </script>
 
 <template>
@@ -40,7 +42,26 @@ const activeTab = ref<'crowdfunding' | 'empresas'>('crowdfunding')
     <div v-if="activeTab === 'crowdfunding'">
       <div class="row justify-content-center mb-5">
         <div class="col-md-8">
-          <div class="card border-0 bg-light rounded-4 p-4">
+          <div v-if="!store.cowdfounding" class="card border-0 bg-light rounded-4 p-4 text-center">
+            <h5 class="fw-bold mb-3">🎉 ¡La campaña de crowdfunding ha finalizado!</h5>
+            <p class="mb-3">
+              <strong>¡Muchísimas gracias</strong> a todas las personas que habéis apoyado el
+              festival con vuestras aportaciones! Gracias a vosotras, el Culturalcázares sigue siendo
+              un festival hecho por y para el barrio.
+            </p>
+            <p class="mb-3">
+              Ya no es posible realizar nuevas donaciones, pero aquí puedes seguir viendo los
+              paquetes que formaron parte de la campaña.
+            </p>
+            <div class="alert alert-info mb-0" role="alert">
+              <strong>📩 ¿Te falta algo?</strong> Si hiciste una donación y aún no has recogido tus
+              recompensas, escríbenos a
+              <a href="mailto:culturalcazares.fest@gmail.com" class="fw-bold text-decoration-none"
+                >culturalcazares.fest@gmail.com</a
+              >.
+            </div>
+          </div>
+          <div v-else class="card border-0 bg-light rounded-4 p-4">
             <h5 class="fw-bold mb-3">📋 ¿Cómo funciona?</h5>
             <ol class="mb-3 ps-3">
               <li class="mb-3">
@@ -78,7 +99,9 @@ const activeTab = ref<'crowdfunding' | 'empresas'>('crowdfunding')
       </div>
 
       <!-- Paquetes crowdfunding -->
-      <h2 class="mb-4 text-center">Elige tu aportación</h2>
+      <h2 class="mb-4 text-center">
+        {{ store.cowdfounding ? 'Elige tu aportación' : 'Paquetes de la campaña' }}
+      </h2>
       <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 mb-5 justify-content-center">
         <!-- 3€ -->
         <div class="col">
@@ -96,8 +119,11 @@ const activeTab = ref<'crowdfunding' | 'empresas'>('crowdfunding')
                 </li>
               </ul>
             </div>
-            <div class="card-footer bg-white border-0 pb-4 text-center">
+            <div v-if="store.cowdfounding" class="card-footer bg-white border-0 pb-4 text-center">
               <a href="https://buy.stripe.com/fZu9AV1A9e8l90V2UBgEg01" class="btn btn-primary px-4" target="_blank" rel="noopener">Donar</a>
+            </div>
+            <div v-else class="card-footer bg-white border-0 pb-4 text-center">
+              <span class="btn btn-outline-secondary px-4 disabled" aria-disabled="true">No disponible</span>
             </div>
           </div>
         </div>
@@ -122,8 +148,11 @@ const activeTab = ref<'crowdfunding' | 'empresas'>('crowdfunding')
                 </li>
               </ul>
             </div>
-            <div class="card-footer bg-white border-0 pb-4 text-center">
+            <div v-if="store.cowdfounding" class="card-footer bg-white border-0 pb-4 text-center">
               <a href="https://buy.stripe.com/dRm4gB5Qp9S5dhbbr7gEg02" class="btn btn-primary px-4" target="_blank" rel="noopener">Donar</a>
+            </div>
+            <div v-else class="card-footer bg-white border-0 pb-4 text-center">
+              <span class="btn btn-outline-secondary px-4 disabled" aria-disabled="true">No disponible</span>
             </div>
           </div>
         </div>
@@ -152,8 +181,11 @@ const activeTab = ref<'crowdfunding' | 'empresas'>('crowdfunding')
                 </li>
               </ul>
             </div>
-            <div class="card-footer bg-white border-0 pb-4 text-center">
+            <div v-if="store.cowdfounding" class="card-footer bg-white border-0 pb-4 text-center">
               <a href="https://buy.stripe.com/3cI14p1A9c0dgtn7aRgEg03" class="btn btn-primary px-4" target="_blank" rel="noopener">Donar</a>
+            </div>
+            <div v-else class="card-footer bg-white border-0 pb-4 text-center">
+              <span class="btn btn-outline-secondary px-4 disabled" aria-disabled="true">No disponible</span>
             </div>
           </div>
         </div>
@@ -190,8 +222,11 @@ const activeTab = ref<'crowdfunding' | 'empresas'>('crowdfunding')
                 </li>
               </ul>
             </div>
-            <div class="card-footer bg-white border-0 pb-4 text-center">
+            <div v-if="store.cowdfounding" class="card-footer bg-white border-0 pb-4 text-center">
               <a href="https://buy.stripe.com/6oUdRb92B8O12CxeDjgEg04" class="btn btn-primary px-4" target="_blank" rel="noopener">Donar</a>
+            </div>
+            <div v-else class="card-footer bg-white border-0 pb-4 text-center">
+              <span class="btn btn-outline-secondary px-4 disabled" aria-disabled="true">No disponible</span>
             </div>
           </div>
         </div>
@@ -224,8 +259,11 @@ const activeTab = ref<'crowdfunding' | 'empresas'>('crowdfunding')
                 </li>
               </ul>
             </div>
-            <div class="card-footer bg-white border-0 pb-4 text-center">
+            <div v-if="store.cowdfounding" class="card-footer bg-white border-0 pb-4 text-center">
               <a href="https://buy.stripe.com/00w7sN4Ml5BPgtn52JgEg05" class="btn btn-primary px-4" target="_blank" rel="noopener">Donar</a>
+            </div>
+            <div v-else class="card-footer bg-white border-0 pb-4 text-center">
+              <span class="btn btn-outline-secondary px-4 disabled" aria-disabled="true">No disponible</span>
             </div>
           </div>
         </div>
@@ -262,8 +300,11 @@ const activeTab = ref<'crowdfunding' | 'empresas'>('crowdfunding')
                 </li>
               </ul>
             </div>
-            <div class="card-footer bg-white border-0 pb-4 text-center">
+            <div v-if="store.cowdfounding" class="card-footer bg-white border-0 pb-4 text-center">
               <a href="https://buy.stripe.com/6oUaEZceNd4h3GBcvbgEg06" class="btn btn-primary px-4" target="_blank" rel="noopener">Donar</a>
+            </div>
+            <div v-else class="card-footer bg-white border-0 pb-4 text-center">
+              <span class="btn btn-outline-secondary px-4 disabled" aria-disabled="true">No disponible</span>
             </div>
           </div>
         </div>
@@ -328,13 +369,18 @@ const activeTab = ref<'crowdfunding' | 'empresas'>('crowdfunding')
                 </div>
               </div>
             </div>
-            <div class="card-footer bg-transparent border-0 pb-4 text-center">
+            <div v-if="store.cowdfounding" class="card-footer bg-transparent border-0 pb-4 text-center">
               <a
                 href="https://buy.stripe.com/3cI6oJceNe8la4Zbr7gEg07"
                 class="btn btn-warning btn-lg px-5 fw-bold"
                 target="_blank"
                 rel="noopener"
                 >Donar</a
+              >
+            </div>
+            <div v-else class="card-footer bg-transparent border-0 pb-4 text-center">
+              <span class="btn btn-outline-secondary btn-lg px-5 fw-bold disabled" aria-disabled="true"
+                >No disponible</span
               >
             </div>
           </div>

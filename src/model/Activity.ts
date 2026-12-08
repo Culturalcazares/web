@@ -10,6 +10,6 @@ export type Activity = {
   place: string
   tags: Tag[]
   description: string
-  link: string
+  link?: string
   full: boolean
 }
