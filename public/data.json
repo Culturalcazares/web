@@ -118,7 +118,7 @@
     {
       "id": "ca0b9b00-da78-4879-a46e-9c25c3795001",
       "title": "Partidas de rol",
-      "organizer": "Liga de Aventureros",
+      "organizer": "Liga de Aventureros Toletum",
       "image": "/images/activities/partidas_rol.jpg",
       "date": {
         "start": "2026-10-24T10:00:00",
@@ -132,7 +132,7 @@
           "color": "#EEC82D"
         }
       ],
-      "description": "Tanto si tienes experiencia como si no, no te pierdas las partidas de rol que la Liga de Aventureros de Toledo está preparando para ti.\n\nNo tienes que traer nada, ¡tan solo tus ganas y tu imaginación!\n\nPúblico objetivo: mayores de 14 años.\nRequisitos: ninguno.\nPlazas: 10. Inscripción presencial."
+      "description": "Tanto si tienes experiencia como si no, no te pierdas las partidas de rol que la Liga de Aventureros Toletum está preparando para ti.\n\nNo tienes que traer nada, ¡tan solo tus ganas y tu imaginación!\n\nPúblico objetivo: mayores de 14 años.\nRequisitos: ninguno.\nPlazas: 10. Inscripción presencial."
     },
     {
       "id": "51e52f28-04e5-4f2f-ba7f-c1e1c9156a59",
@@ -695,7 +695,7 @@
     },
     {
       "id": "731009d1-0c60-4ef4-97d1-19f39bb013e5",
-      "name": "Liga de Aventureros",
+      "name": "Liga de Aventureros Toletum",
       "image": "/images/collaborators/Liga de aventureros.png",
       "link": "https://liga-de-aventureros-toletum.fandom.com/es/wiki/Wiki_Liga_de_Aventureros_Toletum"
     },
